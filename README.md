@@ -11,6 +11,12 @@
 | 用这套方法改别的 AI 助手 | 看[提示词诊断指南](skill/prompt-diagnose/SKILL.md)，从一句不满意的回复追到具体规则。 |
 | 看改写到底有没有用 | 看[13 道评测题](eval/questions)、[评分方法](eval/method.md)和[两轮结果](eval/results.md)。 |
 
+## 更新说明
+
+**2026-12-03 · 把理解用户真正要解决的问题放在第一位。** [中文规则](rules/zh.rules.md)开头新增了一条工作原则，要求 Codex 先想清楚用户想达到什么目的，再决定怎么做。比如，用户说“把这道题改得有趣些”，如果题目前一句已经说出了答案，光把题目改成猜谜，学生还是没什么可猜的。Codex 应该指出答案在哪里被提前说了，给出能让学生自己判断的改法。如果还需要改动用户没有交代的部分，先提建议，由用户决定。
+
+已经在用这套提示词的人，在仓库目录运行 `git pull`，再按安装时的配置重新运行 `python3 scripts/build.py`，然后新开一个 Codex 对话。仓库里的 13 道题测的是之前的版本，这次新增原则没有重跑评测。
+
 ## 为什么改提示词
 
 Codex 0.169 的 `gpt-6.2-*` 基础提示词有 27,750 个字符，其中给语气定调、限定措辞的规则占了很大比重：直接写着 `Do not` 的禁令就有 31 条，平均每 895 个字符出现一次；相比之下，`gpt-6.1-sol` 的模板共 21,524 个字符，同类禁令只有 15 条，平均 1,435 个字符才出现一次（以上按区分大小写统计；如果不区分大小写，新版共有 38 条，`eval/stats.py` 采用的是这一口径）。此外，其中一大块是讲前端和编码风格的，写文档、回消息、整理资料时根本用不上，却会一起生效。结果是回答变得像代码交接：短句、名词堆叠、术语多、防御性强，该直说的地方绕一圈说“这不代表……”。
@@ -116,6 +122,8 @@ python3 scripts/build.py --profile generic --verify ~/.codex/prompts/codex-plain
 ## English
 
 **Plain-language writing for Codex.** If you ask Codex to explain a change and get a handoff full of jargon, these rules ask it to say what it did and what it checked. For example, “Read-back complete; gate passed” becomes “I reopened the saved file and checked that it matched the edit.” The included rules focus on Chinese writing. The method also works as a starting point for editing your own assistant’s instructions.
+
+**December 3, 2026 update.** The new rule asks Codex to prioritize the user’s underlying goal, use its judgment about how to reach it, and suggest changes beyond the requested scope rather than making them unasked. Existing users can pull the update, rebuild with their usual settings, and start a new chat. The published evaluation predates this change.
 
 ### Try it locally
 
