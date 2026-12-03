@@ -15,6 +15,8 @@
 
 **2026-12-03 · 把理解用户真正要解决的问题放在第一位。** [中文规则](rules/zh.rules.md)开头新增了一条工作原则，要求 Codex 先想清楚用户想达到什么目的，再决定怎么做。比如，用户说“把这道题改得有趣些”，如果题目前一句已经说出了答案，光把题目改成猜谜，学生还是没什么可猜的。Codex 应该指出答案在哪里被提前说了，给出能让学生自己判断的改法。如果还需要改动用户没有交代的部分，先提建议，由用户决定。
 
+这条原则后面还保留了作者写给 Codex 的一段原话，解释为什么希望它主动多想一步、让用户少操点心。例如，用户让它改一张表里的日期，正文和清单里也引用了这个日期。如果这几处都在本次任务范围内，就一起改好，不用等用户逐处提醒。
+
 已经在用这套提示词的人，在仓库目录运行 `git pull`，再按安装时的配置重新运行 `python3 scripts/build.py`，然后新开一个 Codex 对话。仓库里的 13 道题测的是之前的版本，这次新增原则没有重跑评测。
 
 ## 为什么改提示词
@@ -123,7 +125,7 @@ python3 scripts/build.py --profile generic --verify ~/.codex/prompts/codex-plain
 
 **Plain-language writing for Codex.** If you ask Codex to explain a change and get a handoff full of jargon, these rules ask it to say what it did and what it checked. For example, “Read-back complete; gate passed” becomes “I reopened the saved file and checked that it matched the edit.” The included rules focus on Chinese writing. The method also works as a starting point for editing your own assistant’s instructions.
 
-**December 3, 2026 update.** The new rule asks Codex to prioritize the user’s underlying goal, use its judgment about how to reach it, and suggest changes beyond the requested scope rather than making them unasked. Existing users can pull the update, rebuild with their usual settings, and start a new chat. The published evaluation predates this change.
+**December 3, 2026 update.** The new rule asks Codex to prioritize the user’s underlying goal, use its judgment about how to reach it, and suggest changes beyond the requested scope rather than making them unasked. A personal note from the author explains why they value this initiative: they want Codex to notice related work without needing a separate reminder for each step. Existing users can pull the update, rebuild with their usual settings, and start a new chat. The published evaluation predates this change.
 
 ### Try it locally
 
